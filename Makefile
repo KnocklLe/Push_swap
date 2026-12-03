@@ -15,7 +15,7 @@ HEADER = -I .
 
 all: $(NAME)
 
-%.o: %.c push_swap.h Makefile
+%.o: %.c includes/push_swap.h includes/ft_printf.h
 	$(CC) $(CFLAGS) $(HEADER) -c $< -o $@
 
 $(NAME): $(OBJECTS)
