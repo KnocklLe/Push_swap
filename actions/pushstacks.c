@@ -6,19 +6,14 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:49:38 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/04 13:35:34 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/04 17:10:35 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/ft_printf.h"
-#include "../includes/libft.h"
 #include "../includes/push_swap.h"
-#include <unistd.h>
 
-// elle sert pour la stack b ou a quand on lui enleve l element a lindex 0
-// elle remet tous les elements a la bonne position l element a lindex 1 passe index 0 etc
-// -1 index pour chaque element
-void	refilla(t_stacks *s)
+static void	shift_left_a(t_stacks *s)
 {
 	int	i;
 
@@ -30,7 +25,7 @@ void	refilla(t_stacks *s)
 	}
 }
 
-void	refillb(t_stacks *s)
+static void	shift_left_b(t_stacks *s)
 {
 	int	i;
 
@@ -67,13 +62,7 @@ void	pa(t_stacks *s)
 	}
 	s->size_a++;
 	s->size_b--;
-	refilla(s);
-	// On peut supprimer c juste pour le test
-	// while (s->a[i])
-	// {
-	// 	ft_printf("[%d]\n", s->a[i]);
-	// 	i++;
-	// }
+	shift_left_a(s);
 }
 
 void	pb(t_stacks *s)
@@ -101,11 +90,5 @@ void	pb(t_stacks *s)
 	}
 	s->size_a--;
 	s->size_b++;
-	refillb(s);
-	//	On peut supprimer c juste pour le test
-	// while (s->b[i])
-	// {
-	// 	ft_printf("[%d]\n", s->b[i]);
-	// 	i++;
-	// }
+	shift_left_b(s);
 }
