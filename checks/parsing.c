@@ -6,12 +6,12 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:25:24 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/03 08:09:43 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/03 15:48:35 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include "includes/push_swap.h"
+#include "../includes/push_swap.h"
 
 static int	atoi_check(char *str, int *out)
 {
@@ -65,19 +65,19 @@ static int	double_check(t_stacks *s)
 int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 {
 	int	index;
-
-	s->a = malloc(sizeof(int) * (argc - 1));
-	if (!s->a)
-		return (NULL);
-	s->b = malloc(sizeof(int) * (argc - 1));
-	if (!s->b)
-	{
-		free(s->a);
-		return (NULL);
-	}
+	s->count = argc - 1;
+	// *s->a = malloc(sizeof(int) * (argc - 1));
+	// if (!s->a)
+	// 	return (NULL);
+	// *s->b = malloc(sizeof(int) * (argc - 1));
+	// if (!s->b)
+	// {
+	// 	free(s->a);
+	// 	return (NULL);
+	// }
+	index = 1;
 	s->size_a = argc - 1;
 	s->size_b = 0;
-	index = 1;
 	while (index < argc)
 	{
 		if (!atoi_check(argv[index], &s->a[index - 1]) || !double_check(s))

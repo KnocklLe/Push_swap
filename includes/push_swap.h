@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:10:09 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:52:11 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,11 @@
 
 typedef struct s_stacks
 {
-	int	*a;
-	int	*b;
-	int	size_a;
-	int	size_b;
+	int a[4096];
+	int b[4096];
+	int size_a;
+	int size_b;
+	int	count;
 }	t_stacks;
 
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
