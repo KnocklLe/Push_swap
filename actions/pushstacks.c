@@ -6,7 +6,7 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:49:38 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/04 07:35:09 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/04 13:35:34 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,19 @@
 // elle sert pour la stack b ou a quand on lui enleve l element a lindex 0
 // elle remet tous les elements a la bonne position l element a lindex 1 passe index 0 etc
 // -1 index pour chaque element
-static void	refill(t_stacks *s)
+void	refilla(t_stacks *s)
+{
+	int	i;
+
+	i = 0;
+	while (i < s->size_a - 1)
+	{
+		s->a[i] = s->a[i + 1];
+		i++;
+	}
+}
+
+void	refillb(t_stacks *s)
 {
 	int	i;
 
@@ -55,7 +67,7 @@ void	pa(t_stacks *s)
 	}
 	s->size_a++;
 	s->size_b--;
-	refill(s);
+	refilla(s);
 	// On peut supprimer c juste pour le test
 	// while (s->a[i])
 	// {
@@ -89,7 +101,7 @@ void	pb(t_stacks *s)
 	}
 	s->size_a--;
 	s->size_b++;
-	refill(s);
+	refillb(s);
 	//	On peut supprimer c juste pour le test
 	// while (s->b[i])
 	// {

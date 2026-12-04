@@ -6,11 +6,11 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:45:13 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/03 08:09:06 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/03 14:32:20 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
+#include "../includes/push_swap.h"
 #include <unistd.h>
 
 // swaps a[0] and a[1] if size_a >= 2, then writes "sa\n"

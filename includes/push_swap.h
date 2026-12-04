@@ -6,7 +6,7 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/03 15:52:11 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/04 13:35:00 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ typedef struct s_stacks
 	int	count;
 }	t_stacks;
 
+void	refillb(t_stacks *s);
+void	refilla(t_stacks *s);
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
 void	errors(void);
 void	sa(t_stacks *s);
