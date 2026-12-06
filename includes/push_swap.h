@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/04 16:55:59 by edolemai         ###   ########lyon.fr   */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 12:30:29 by mbou-ani         #+#    #+#              */
+/*   Updated: 2026/12/06 21:44:34 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,14 @@ typedef struct s_stacks
 	int	size_a;
 	int	size_b;
 	int	count;
-}		t_stacks;
+}	t_stacks;
 
 int		ft_intlen(int *stack);
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
+float	compute_disorder(t_stacks *s);
 void	errors(void);
+void	shift_left(int *stack, int size);
+void	shift_right(int *stack, int size);
 void	sa(t_stacks *s);
 void	sb(t_stacks *s);
 void	ss(t_stacks *s);

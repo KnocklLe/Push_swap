@@ -1,66 +1,58 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   rotastacks.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 23:49:00 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/04 17:09:13 by edolemai         ###   ########lyon.fr   */
+/*                                                       :::      ::::::::    */
+/*   rotastacks.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 23:49:00 by mbou-ani         #+#    #+#              */
+/*   Updated: 2026/12/06 22:33:48 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/ft_printf.h"
 #include "../includes/push_swap.h"
 
-static void	shift_left_a(t_stacks *s)
-{
-	int	i;
-
-	i = 0;
-	while (i < s->size_a - 1)
-	{
-		s->a[i] = s->a[i + 1];
-		i++;
-	}
-}
-
-static void	shift_left_b(t_stacks *s)
-{
-	int	i;
-
-	i = 0;
-	while (i < s->size_b - 1)
-	{
-		s->b[i] = s->b[i + 1];
-		i++;
-	}
-}
-
 void	ra(t_stacks *s)
 {
-	int	i;
 	int	temp[4096];
 
-	i = 0;
+	if (s->size_a <= 1)
+		return ;
 	temp[0] = s->a[0];
-	shift_left_a(s);
-	s->a[ft_intlen(s->a) - 1] = temp[0];
+	shift_left(s->a, s->size_a);
+	s->a[s->size_a - 1] = temp[0];
+	ft_printf("ra\n");
 }
 
 void	rb(t_stacks *s)
 {
-	int	i;
 	int	temp[4096];
 
-	i = 0;
+	if (s->size_b <= 1)
+		return ;
 	temp[0] = s->b[0];
-	shift_left_b(s);
-	s->b[ft_intlen(s->b) - 1] = temp[0];
+	shift_left(s->b, s->size_b);
+	s->b[s->size_b - 1] = temp[0];
+	ft_printf("rb\n");
 }
 
 void	rr(t_stacks *s)
 {
-	ra(s);
-	rb(s);
+	int	tempa[4096];
+	int	tempb[4096];
+
+	if (s->size_a > 1)
+	{
+		tempa[0] = s->a[0];
+		shift_left(s->a, s->size_a);
+		s->a[s->size_a - 1] = tempa[0];
+	}
+	if (s->size_b > 1)
+	{
+		tempb[0] = s->b[0];
+		shift_left(s->b, s->size_b);
+		s->b[s->size_b - 1] = tempb[0];
+	}
+	ft_printf("rr\n");
 }

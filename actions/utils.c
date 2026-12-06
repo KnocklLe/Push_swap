@@ -1,23 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 16:55:38 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/04 16:55:52 by edolemai         ###   ########lyon.fr   */
+/*                                                       :::      ::::::::    */
+/*   utils.c                                           :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/04 16:55:38 by mbou-ani         #+#    #+#              */
+/*   Updated: 2026/12/06 22:36:32 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/push_swap.h"
-
-int	ft_intlen(int *stack)
+void	shift_left(int *stack, int size)
 {
-	int temp;
+	int	i;
 
-	temp = 0;
-	while (stack[temp])
-		temp++;
-	return(temp);
+	i = 0;
+	while (i < size - 1)
+	{
+		stack[i] = stack[i + 1];
+		i++;
+	}
+}
+
+void	shift_right(int *stack, int size)
+{
+	int	i;
+
+	i = size - 1;
+	while (i > 0)
+	{
+		stack[i] = stack[i - 1];
+		i--;
+	}
 }

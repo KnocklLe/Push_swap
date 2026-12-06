@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parsing.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 12:25:24 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/03 15:48:35 by edolemai         ###   ########lyon.fr   */
+/*                                                       :::      ::::::::    */
+/*   parsing.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 12:25:24 by mbou-ani         #+#    #+#              */
+/*   Updated: 2026/12/06 22:47:59 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	atoi_check(char *str, int *out)
 {
 	int			i;
 	int			sign;
-	long int	result;
+	long long	result;
 
 	i = 0;
 	sign = 1;
@@ -28,14 +28,14 @@ static int	atoi_check(char *str, int *out)
 			sign = sign * -1;
 	}
 	if (!str[i])
-		return (0);
+		return (errors(), 0);
 	while (str[i])
 	{
 		if ((str[i] < '0' || str[i] > '9'))
 			return (errors(), 0);
 		result = result * 10 + (str[i] - '0');
 		if (result * sign > 2147483647 || result * sign < -2147483648)
-			return (0);
+			return (errors(), 0);
 		i++;
 	}
 	*out = (int)(result * sign);
@@ -48,10 +48,10 @@ static int	double_check(t_stacks *s)
 	int	j;
 
 	i = 0;
-	while (s->a[i])
+	while (i < s->size_a - 1)
 	{
 		j = i + 1;
-		while (s->a[j])
+		while (j < s->size_a)
 		{
 			if (s->a[i] == s->a[j])
 				return (errors(), 0);
@@ -65,7 +65,10 @@ static int	double_check(t_stacks *s)
 int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 {
 	int	index;
+
 	s->count = argc - 1;
+	s->size_a = argc - 1;
+	s->size_b = 0;
 	// *s->a = malloc(sizeof(int) * (argc - 1));
 	// if (!s->a)
 	// 	return (NULL);
@@ -76,13 +79,13 @@ int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 	// 	return (NULL);
 	// }
 	index = 1;
-	s->size_a = argc - 1;
-	s->size_b = 0;
 	while (index < argc)
 	{
-		if (!atoi_check(argv[index], &s->a[index - 1]) || !double_check(s))
+		if (!atoi_check(argv[index], &s->a[index - 1]))
 			return (NULL);
 		index++;
 	}
+	if (!double_check(s))
+		return (NULL);
 	return (s->a);
 }
