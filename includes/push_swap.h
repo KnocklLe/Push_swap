@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 14:51:11 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/07 15:59:54 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ typedef struct s_stacks
 
 void	bubble_sort(t_stacks *s);
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
-int		parse_flags(int argc, char *argv[], char **model, int *bench);
+int		parse_flags(int argc, char *argv[], char **model);
 int		is_flag(char *argument);
 float	compute_disorder(t_stacks *s);
 char	*is_known_model(char *model, float disorder);

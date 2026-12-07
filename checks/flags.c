@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 08:59:57 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 13:47:40 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:59:35 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,19 +53,16 @@ int	is_flag(char *argument)
 	return (argument[0] == '-' && argument[1] == '-');
 }
 
-int	parse_flags(int argc, char *argv[], char **model, int *bench)
+int	parse_flags(int argc, char *argv[], char **model)
 {
 	int	i;
 	int	found;
 
 	i = 1;
 	found = 0;
-	*bench = 0;
 	while (i < argc)
 	{
-		if (ft_strcmp(argv[i], BENCH) == 0)
-			*bench = 1;
-		else if (is_flag(argv[i]))
+		if (is_flag(argv[i]))
 		{
 			if (found)
 				return (errors(), 0);

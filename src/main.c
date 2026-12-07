@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:17:12 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 15:02:37 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/07 15:59:43 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,11 @@ int	main(int argc, char *argv[])
 {
 	t_stacks	s;
 	int			i;
-	int			bench;
 	char		*model;
 	float		disorder;
 
 	model = ADAPTIVE;
-	if (argc < 2 || !parse_flags(argc, argv, &model, &bench))
+	if (argc < 2 || !parse_flags(argc, argv, &model))
 		return (0);
 	if (!parse_stacks(&s, argc, argv) || s.size_a == 0)
 		return (0);
