@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 12:30:29 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/06 21:44:34 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/07 11:59:36 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # define MEDIUM "--medium"
 # define COMPLEX "--complex"
 # define ADAPTIVE "--adaptive"
+# define BENCH "--bench"
 
 typedef struct s_stacks
 {
@@ -27,9 +28,11 @@ typedef struct s_stacks
 	int	count;
 }	t_stacks;
 
-int		ft_intlen(int *stack);
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
+int		parse_flags(int argc, char *argv[], char **model, int *bench);
+int		is_flag(char *argument);
 float	compute_disorder(t_stacks *s);
+char	*is_known_model(char *model, float disorder);
 void	errors(void);
 void	shift_left(int *stack, int size);
 void	shift_right(int *stack, int size);

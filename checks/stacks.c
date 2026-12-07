@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   parsing.c                                         :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 12:25:24 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/06 22:47:59 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   stacks.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 12:25:24 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/07 12:13:16 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,25 +66,22 @@ int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 {
 	int	index;
 
-	s->count = argc - 1;
-	s->size_a = argc - 1;
+	s->size_a = 0;
 	s->size_b = 0;
-	// *s->a = malloc(sizeof(int) * (argc - 1));
-	// if (!s->a)
-	// 	return (NULL);
-	// *s->b = malloc(sizeof(int) * (argc - 1));
-	// if (!s->b)
-	// {
-	// 	free(s->a);
-	// 	return (NULL);
-	// }
 	index = 1;
 	while (index < argc)
 	{
-		if (!atoi_check(argv[index], &s->a[index - 1]))
-			return (NULL);
+		if (!is_flag(argv[index]))
+		{
+			if (s->size_a >= 4096)
+				return (errors(), NULL);
+			if (!atoi_check(argv[index], &s->a[s->size_a]))
+				return (NULL);
+			s->size_a++;
+		}
 		index++;
 	}
+	s->count = s->size_a;
 	if (!double_check(s))
 		return (NULL);
 	return (s->a);
