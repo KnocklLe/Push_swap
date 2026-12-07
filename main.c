@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:17:12 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 12:12:08 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:26:16 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ int	main(int argc, char *argv[])
 	disorder = compute_disorder(&s);
 	model = is_known_model(model, disorder);
 	i = 0;
+	rra(&s);
 	while (i < s.size_a)
 	{
 		ft_printf("%d\n", s.a[i]);
