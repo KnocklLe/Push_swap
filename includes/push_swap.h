@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 14:33:51 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:51:11 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ typedef struct s_stacks
 	int	ops[OP_TOTAL];
 }	t_stacks;
 
+void	bubble_sort(t_stacks *s);
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
 int		parse_flags(int argc, char *argv[], char **model, int *bench);
 int		is_flag(char *argument);
