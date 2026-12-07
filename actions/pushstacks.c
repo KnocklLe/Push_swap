@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   pushstacks.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 23:49:38 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/06 22:34:12 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   pushstacks.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 23:49:38 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/07 14:26:16 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	pa(t_stacks *s)
 	shift_left(s->b, s->size_b);
 	s->size_a++;
 	s->size_b--;
-	ft_printf("pa\n");
+	put_op(s, OP_PA, "pa");
 }
 
 void	pb(t_stacks *s)
@@ -34,5 +34,5 @@ void	pb(t_stacks *s)
 	shift_left(s->a, s->size_a);
 	s->size_a--;
 	s->size_b++;
-	ft_printf("pb\n");
+	put_op(s, OP_PB, "pb");
 }

@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:17:12 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 13:26:16 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:38:56 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,12 @@ int	main(int argc, char *argv[])
 	if (!parse_stacks(&s, argc, argv) || s.size_a == 0)
 		return (0);
 	disorder = compute_disorder(&s);
+	printf("Disorder : %f\n", disorder);
 	model = is_known_model(model, disorder);
+	ft_printf("Model chosen : %s\n", model);
 	i = 0;
 	rra(&s);
+	ft_printf("Operation : %d\n", calc_op(&s));
 	while (i < s.size_a)
 	{
 		ft_printf("%d\n", s.a[i]);

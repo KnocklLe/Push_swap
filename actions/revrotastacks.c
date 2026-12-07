@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:48:21 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 09:31:12 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:25:42 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	rra(t_stacks *s)
 	temp = s->a[s->size_a - 1];
 	shift_right(s->a, s->size_a);
 	s->a[0] = temp;
-	ft_printf("rra\n");
+	put_op(s, OP_RRA, "rra");
 }
 
 void	rrb(t_stacks *s)
@@ -34,7 +34,7 @@ void	rrb(t_stacks *s)
 	temp = s->b[s->size_b - 1];
 	shift_right(s->b, s->size_b);
 	s->b[0] = temp;
-	ft_printf("rrb\n");
+	put_op(s, OP_RRB, "rrb");
 }
 
 void	rrr(t_stacks *s)
@@ -54,5 +54,5 @@ void	rrr(t_stacks *s)
 		shift_right(s->b, s->size_b);
 		s->b[0] = tempb;
 	}
-	ft_printf("rrr\n");
+	put_op(s, OP_RRR, "rrr");
 }

@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:25:24 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 12:16:37 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:37:49 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,11 @@ static int	double_check(t_stacks *s)
 int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 {
 	int	index;
+	int	i;
 
+	i = 0;
+	while (i < OP_TOTAL)
+		s->ops[i++] = 0;
 	s->size_a = 0;
 	s->size_b = 0;
 	index = 1;
@@ -81,7 +85,6 @@ int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 		}
 		index++;
 	}
-	s->count = s->size_a;
 	if (!double_check(s))
 		return (NULL);
 	return (s->a);

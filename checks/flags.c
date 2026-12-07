@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 08:59:57 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 12:09:47 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:47:40 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,9 @@ char	*is_known_model(char *model, float disorder)
 		return (COMPLEX);
 	else if (ft_strcmp(model, "--adaptive") == 0)
 	{
-		if (disorder >= 0.0 && disorder <= 0.2)
+		if (disorder < 0.2)
 			return (SIMPLE);
-		else if (disorder >= 0.3 && disorder <= 0.5)
+		else if (disorder < 0.5)
 			return (MEDIUM);
 		else
 			return (COMPLEX);
@@ -71,7 +71,7 @@ int	parse_flags(int argc, char *argv[], char **model, int *bench)
 				return (errors(), 0);
 			found = 1;
 			if (!is_known_model(argv[i], 0))
-				return (0);
+				return (errors(), 0);
 			*model = argv[i];
 		}
 		i++;

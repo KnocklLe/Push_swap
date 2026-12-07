@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 11:59:36 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:33:51 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,29 @@
 # define ADAPTIVE "--adaptive"
 # define BENCH "--bench"
 
+typedef enum operation
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_TOTAL
+}	t_op;
+
 typedef struct s_stacks
 {
 	int	a[4096];
 	int	b[4096];
 	int	size_a;
 	int	size_b;
-	int	count;
+	int	ops[OP_TOTAL];
 }	t_stacks;
 
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
@@ -47,5 +63,7 @@ void	rr(t_stacks *s);
 void	rra(t_stacks *s);
 void	rrb(t_stacks *s);
 void	rrr(t_stacks *s);
+void	put_op(t_stacks *s, t_op operation, char *name);
+int		calc_op(t_stacks *s);
 
 #endif
