@@ -6,7 +6,7 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:43:25 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/09 08:00:50 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/09 10:39:17 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,53 +31,67 @@ static void	put_on_top(t_stacks *s, int index)
 	}
 }
 
-static void	decreasing_sort(t_stacks *s)
+static void	decreasing_sort(t_stacks *s, int chunk_size)
 {
-	int	index;
-	int	n;
+	int	start;
+	int	end;
+	int	remaining;
 
-	index = 0;
-	n = 0;
-	while (n * n <= s->size_a)
-		n++;
+	start = 0;
+	end = chunk_size - 1;
 	while (s->size_a > 0)
 	{
-		if (s->a[0] < index + n)
+		remaining = s->size_a;
+		while (remaining > 0 && s->size_a > 0)
 		{
-			pb(s);
-			index++;
+			if (s->a[0] >= start && s->a[0] <= end)
+				pb(s);
+			else
+				ra(s);
+			remaining--;
 		}
-		else
-			ra(s);
+		start += chunk_size;
+		end += chunk_size;
 	}
 }
 
-static int	find_index(t_stacks *s)
+static int	find_index(t_stacks *s, int target)
 {
 	int	index;
 
 	index = 0;
 	while (index < s->size_b)
 	{
-		if (s->b[index] == s->size_b - 1)
+		if (s->b[index] == target)
 			return (index);
 		index++;
 	}
-	return (0);
+	return (-1);
 }
 
 static void	creasing_sort(t_stacks *s)
 {
+	int	target;
+
+	target = s->size_b - 1;
 	while (s->size_b > 0)
 	{
-		put_on_top(s, find_index(s));
+		put_on_top(s, find_index(s, target));
+		target--;
 		pa(s);
 	}
 }
 
 void	chunk_sort(t_stacks *s)
 {
+	int	chunk_count;
+	int	chunk_size;
+
+	chunk_count = 0;
+	while (chunk_count * chunk_count < s->size_a)
+		chunk_count++;
+	chunk_size = (s->size_a + chunk_count - 1) / chunk_count;
 	index_ranking(s);
-	decreasing_sort(s);
+	decreasing_sort(s, chunk_size);
 	creasing_sort(s);
 }
