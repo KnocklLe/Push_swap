@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aviscogl <aviscogl@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:43:25 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/08 15:19:26 by aviscogl         ###   ########lyon.fr   */
+/*   Updated: 2026/12/09 08:00:50 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static void	decreasing_sort(t_stacks *s)
 	}
 }
 
-static	int	find_index(t_stacks *s)
+static int	find_index(t_stacks *s)
 {
 	int	index;
 
@@ -66,7 +66,7 @@ static	int	find_index(t_stacks *s)
 	return (0);
 }
 
-static void creasing_sort(t_stacks *s)
+static void	creasing_sort(t_stacks *s)
 {
 	while (s->size_b > 0)
 	{

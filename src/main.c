@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:17:12 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/08 13:52:12 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/09 07:54:43 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	main(int argc, char *argv[])
 	disorder = compute_disorder(&s);
 	if (disorder > 0.0)
 	{
-		printf("Disorder : %f\n", disorder);
+		ft_printf("Disorder : %f\n", disorder);
 		model = is_known_model(model, disorder);
 		ft_printf("Model chosen : %s\n", model);
 		dispatcher(&s, model);
