@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aviscogl <aviscogl@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/08 14:16:16 by aviscogl         ###   ########lyon.fr   */
+/*   Updated: 2026/12/10 11:04:24 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,5 +71,7 @@ void	rrb(t_stacks *s);
 void	rrr(t_stacks *s);
 void	put_op(t_stacks *s, t_op operation, char *name);
 int		calc_op(t_stacks *s);
+int	execute_instruction(t_stacks *s, char *instruction);
+
 
 #endif
