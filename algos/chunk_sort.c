@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:43:25 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/09 10:39:17 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/10 15:24:50 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,14 @@ static void	put_on_top(t_stacks *s, int index)
 	if (index <= s->size_b / 2)
 	{
 		while (index-- > 0)
-			rb(s);
+			rb(s, 1);
 	}
 	else
 	{
 		count = s->size_b - index;
 		{
 			while (count-- > 0)
-				rrb(s);
+				rrb(s, 1);
 		}
 	}
 }
@@ -45,9 +45,9 @@ static void	decreasing_sort(t_stacks *s, int chunk_size)
 		while (remaining > 0 && s->size_a > 0)
 		{
 			if (s->a[0] >= start && s->a[0] <= end)
-				pb(s);
+				pb(s, 1);
 			else
-				ra(s);
+				ra(s, 1);
 			remaining--;
 		}
 		start += chunk_size;
@@ -78,7 +78,7 @@ static void	creasing_sort(t_stacks *s)
 	{
 		put_on_top(s, find_index(s, target));
 		target--;
-		pa(s);
+		pa(s, 1);
 	}
 }
 

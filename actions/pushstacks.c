@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pushstacks.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:49:38 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/10 11:51:03 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/10 15:16:14 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	pa(t_stacks *s, int print)
 		put_op(s, OP_PA, "pa");
 }
 
-void	pb(t_stacks *s)
+void	pb(t_stacks *s, int print)
 {
 	if (s->size_a == 0)
 		return ;
@@ -34,5 +34,6 @@ void	pb(t_stacks *s)
 	shift_left(s->a, s->size_a);
 	s->size_a--;
 	s->size_b++;
-	put_op(s, OP_PB, "pb");
+	if (print)
+		put_op(s, OP_PB, "pb");
 }

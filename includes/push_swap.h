@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/10 11:04:24 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/10 15:18:40 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,20 +58,19 @@ void	errors(void);
 void	shift_left(int *stack, int size);
 void	shift_right(int *stack, int size);
 void	dispatcher(t_stacks *s, char *model);
-void	sa(t_stacks *s);
-void	sb(t_stacks *s);
-void	ss(t_stacks *s);
-void	pa(t_stacks *s);
-void	pb(t_stacks *s);
-void	ra(t_stacks *s);
-void	rb(t_stacks *s);
-void	rr(t_stacks *s);
-void	rra(t_stacks *s);
-void	rrb(t_stacks *s);
-void	rrr(t_stacks *s);
+void	sa(t_stacks *s, int print);
+void	sb(t_stacks *s, int print);
+void	ss(t_stacks *s, int print);
+void	pa(t_stacks *s, int print);
+void	pb(t_stacks *s, int print);
+void	ra(t_stacks *s, int print);
+void	rb(t_stacks *s, int print);
+void	rr(t_stacks *s, int print);
+void	rra(t_stacks *s, int print);
+void	rrb(t_stacks *s, int print);
+void	rrr(t_stacks *s, int print);
 void	put_op(t_stacks *s, t_op operation, char *name);
 int		calc_op(t_stacks *s);
-int	execute_instruction(t_stacks *s, char *instruction);
-
+int		execute_instruction(t_stacks *s, char *instruction);
 
 #endif
