@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_instructions.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 10:42:04 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/10 11:42:55 by edolemai         ###   ########lyon.fr   */
+/*   Created: 2026/12/10 10:42:04 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/11 11:32:50 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,28 +15,28 @@
 int	execute_instruction(t_stacks *s, char *instruction)
 {
 	if (!ft_strcmp(instruction, "sa\n"))
-		sa(s);
+		sa(s, 0);
 	else if (!ft_strcmp(instruction, "sb\n"))
-		sb(s);
+		sb(s, 0);
 	else if (!ft_strcmp(instruction, "ss\n"))
-		ss(s);
+		ss(s, 0);
 	else if (!ft_strcmp(instruction, "pa\n"))
-		pa(s);
+		pa(s, 0);
 	else if (!ft_strcmp(instruction, "pb\n"))
-		pb(s);
+		pb(s, 0);
 	else if (!ft_strcmp(instruction, "ra\n"))
-		ra(s);
+		ra(s, 0);
 	else if (!ft_strcmp(instruction, "rb\n"))
-		rb(s);
+		rb(s, 0);
 	else if (!ft_strcmp(instruction, "rr\n"))
-		rr(s);
+		rr(s, 0);
 	else if (!ft_strcmp(instruction, "rra\n"))
-		rra(s);
+		rra(s, 0);
 	else if (!ft_strcmp(instruction, "rrb\n"))
-		rrb(s);
+		rrb(s, 0);
 	else if (!ft_strcmp(instruction, "rrr\n"))
-		rrr(s);
+		rrr(s, 0);
 	else
-		return(0);
+		return (0);
 	return (1);
 }

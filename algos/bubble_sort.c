@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bubble_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:04:04 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/09 10:13:14 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/11 14:34:05 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,33 +28,33 @@ static int	findmin(t_stacks *s)
 	return (min);
 }
 
-void	put_on_top(t_stacks *s, int index)
+void	put_on_top(t_stacks *s, int index, int bench)
 {
 	int	count;
 
 	if (index <= s->size_a / 2)
 	{
 		while (index-- > 0)
-			ra(s);
+			ra(s, bench);
 	}
 	else
 	{
 		count = s->size_a - index;
 		{
 			while (count-- > 0)
-				rra(s);
+				rra(s, bench);
 		}
 	}
 }
 
-void	bubble_sort(t_stacks *s)
+void	bubble_sort(t_stacks *s, int bench)
 {
 	while (compute_disorder(s) > 0.0)
 	{
-		put_on_top(s, findmin(s));
+		put_on_top(s, findmin(s), bench);
 		if (compute_disorder(s) > 0.0)
-			pb(s);
+			pb(s, bench);
 	}
 	while (s->size_b > 0)
-		pa(s);
+		pa(s, bench);
 }

@@ -3,49 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   radix_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:43:40 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/09 08:31:45 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/11 13:54:27 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static void	sort_by_digits(t_stacks *s, int div)
+static void	sort_by_bit(t_stacks *s, int bit, int bench)
 {
-	int	digit;
 	int	remaining;
 
-	digit = 0;
-	while (digit < 10)
+	remaining = s->size_a;
+	while (remaining > 0)
 	{
-		remaining = s->size_a;
-		while (remaining > 0)
-		{
-			if ((s->a[0] / div) % 10 == digit)
-				pb(s);
-			else
-				ra(s);
-			remaining--;
-		}
-		digit++;
+		if (((s->a[0] >> bit) & 1) == 1)
+			ra(s, bench);
+		else
+			pb(s, bench);
+		remaining--;
 	}
 	while (s->size_b > 0)
-		pa(s);
+		pa(s, bench);
 }
 
-void	radix_sort(t_stacks *s)
+void	radix_sort(t_stacks *s, int bench)
 {
 	int	max;
-	int	div;
+	int	bit;
 
 	index_ranking(s);
-	div = 1;
+	bit = 0;
 	max = s->size_a - 1;
-	while (max / div > 0)
+	while ((max >> bit) != 0)
 	{
-		sort_by_digits(s, div);
-		div *= 10;
+		sort_by_bit(s, bit, bench);
+		bit++;
 	}
 }
