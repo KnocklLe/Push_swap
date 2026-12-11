@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bubble_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:04:04 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/10 15:19:13 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:13:14 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,14 +35,14 @@ void	put_on_top(t_stacks *s, int index)
 	if (index <= s->size_a / 2)
 	{
 		while (index-- > 0)
-			ra(s, 1);
+			ra(s);
 	}
 	else
 	{
 		count = s->size_a - index;
 		{
 			while (count-- > 0)
-				rra(s, 1);
+				rra(s);
 		}
 	}
 }
@@ -53,8 +53,8 @@ void	bubble_sort(t_stacks *s)
 	{
 		put_on_top(s, findmin(s));
 		if (compute_disorder(s) > 0.0)
-			pb(s, 1);
+			pb(s);
 	}
 	while (s->size_b > 0)
-		pa(s, 1);
+		pa(s);
 }

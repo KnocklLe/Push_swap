@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   flags.c                                           :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/07 08:59:57 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 19:32:39 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   flags.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 08:59:57 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/11 11:09:05 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ char	*is_known_model(char *model, float disorder)
 		else
 			return (COMPLEX);
 	}
+	else if (ft_strcmp(model, "--bench") == 0)
+		return (BENCH);
 	else
 		return (NULL);
 }
@@ -64,10 +66,10 @@ int	parse_flags(int argc, char *argv[], char **model)
 	{
 		if (is_flag(argv[i]))
 		{
-			if (found)
+			if (found >= 2)
 				return (errors(), 0);
-			found = 1;
-			if (!is_known_model(argv[i], 0))
+			found++;
+			if (!is_known_model(argv[i], 0.0))
 				return (errors(), 0);
 			*model = argv[i];
 		}

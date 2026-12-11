@@ -9,12 +9,13 @@ BONUS_NAME = checker
 COMMON_SOURCES = src/errors.c \
 		actions/pushstacks.c actions/revrotastacks.c actions/rotastacks.c \
 		actions/swapstacks.c actions/utils.c \
-		checks/stacks.c checks/flags.c checks/disorder.c
+		checks/stacks.c checks/flags.c checks/disorder.c \
+		checks/bench.c
 
 PUSH_SWAP_SOURCES = src/main.c \
 		algos/bubble_sort.c algos/chunk_sort.c \
 		algos/radix_sort.c algos/dispatcher.c \
-		algos/rank_replace.c
+		algos/rank_replace.c \
 
 BONUS_SOURCES = src/main_checker.c \
 		src/get_next_line.c \

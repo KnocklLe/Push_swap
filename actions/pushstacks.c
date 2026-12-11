@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   pushstacks.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:49:38 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/10 15:16:14 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/10 14:45:25 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-void	pa(t_stacks *s, int print)
+void	pa(t_stacks *s)
 {
 	if (s->size_b == 0)
 		return ;
@@ -21,11 +21,10 @@ void	pa(t_stacks *s, int print)
 	shift_left(s->b, s->size_b);
 	s->size_a++;
 	s->size_b--;
-	if (print)
-		put_op(s, OP_PA, "pa");
+	put_op(s, OP_PA, "pa");
 }
 
-void	pb(t_stacks *s, int print)
+void	pb(t_stacks *s)
 {
 	if (s->size_a == 0)
 		return ;
@@ -34,6 +33,5 @@ void	pb(t_stacks *s, int print)
 	shift_left(s->a, s->size_a);
 	s->size_a--;
 	s->size_b++;
-	if (print)
-		put_op(s, OP_PB, "pb");
+	put_op(s, OP_PB, "pb");
 }
