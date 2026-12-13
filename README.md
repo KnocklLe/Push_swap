@@ -4,265 +4,261 @@
 
 ## Description
 
-**Push_swap** is an algorithmic project from the 42 curriculum. Its goal is to sort a stack of integers using a limited set of operations while minimizing the number of instructions.
+**Push_swap** is an algorithm project from the 42 curriculum. The program receives a list of integers (stack **a**) and prints the shortest list of operations it can find to sort them in ascending order, using a second, initially empty stack **b** and a limited set of 11 operations.
 
-The program manipulates two stacks:
+The goal of the project is to experience algorithmic complexity in a concrete way: the cost of a strategy is measured in **number of push_swap operations**, not in CPU time.
 
-- **Stack A:** Contains the initial list of integers.
-- **Stack B:** Used as an auxiliary stack during sorting.
+The `push_swap` binary embeds **four strategies**:
 
-The objective is to sort Stack A in ascending order.
-
-This implementation provides three sorting algorithms and an adaptive selection mode based on the initial disorder of the input.
-
-## Features
-
-- Three sorting algorithms: Simple, Medium and Complex.
-- Adaptive algorithm selection.
-- Input validation and duplicate detection.
-- Integer overflow and underflow checks.
-- Operation counting.
-- Ranking system to normalize input values.
-- Disorder calculation.
-- Support for up to 4096 integers.
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/KnocklLe/Push_swap.git
-cd Push_swap
-```
-
-Compile the project:
-
-```bash
-make
-```
-
-## Usage
-
-Run the program with a list of integers:
-
-```bash
-./push_swap 4 67 3 2 1
-```
-
-The adaptive algorithm is selected by default.
-
-### Available algorithms
-
-| Flag | Algorithm | Description |
+| Strategy | Technique | Cost in operations |
 |---|---|---|
-| `--simple` | Selection-based sort | Repeatedly extracts the smallest element. |
-| `--medium` | Chunk sort | Divides ranked values into chunks. |
-| `--complex` | Radix sort | Sorts values using decimal digit distribution. |
-| `--adaptive` | Automatic | Selects an algorithm according to the initial disorder. |
+| Simple | Selection sort (min extraction) | O(n²) |
+| Medium | Chunk sort (√n chunks) | O(n√n) |
+| Complex | Binary LSD radix sort | O(n log n) |
+| Adaptive (default) | Chooses one of the above from the measured disorder | depends on the regime |
 
-Examples:
+A bonus program, `checker`, reads a list of operations and tells whether they really sort the stack.
+
+## Instructions
+
+### Compilation
 
 ```bash
-./push_swap 4 67 3 2 1 --simple
-./push_swap 4 67 3 2 1 --medium
-./push_swap 4 67 3 2 1 --complex
-./push_swap 4 67 3 2 1 --adaptive
+make          # builds push_swap
+make bonus    # builds checker
+make clean    # removes object files
+make fclean   # removes object files and binaries
+make re       # rebuilds everything
 ```
 
-### Adaptive algorithm
+The project is compiled with `cc -Wall -Wextra -Werror`. Our own `ft_printf` is compiled from its sources (`src/ft_*.c`), no external library is needed.
 
-The adaptive mode calculates the initial disorder of Stack A and selects an algorithm using these thresholds:
+### Running push_swap
 
-| Disorder | Selected algorithm |
+```bash
+./push_swap 2 1 3 6 5 8
+./push_swap "4 67 3" 87 23        # numbers can also be grouped in one argument
+```
+
+The first number is the top of stack a. Operations are printed on **stdout**, one per line.
+
+Optional flags (they can be placed anywhere in the arguments):
+
+| Flag | Effect |
 |---|---|
-| Below 0.20 | Simple |
-| From 0.20 to below 0.50 | Medium |
-| 0.50 to 1 | Complex |
+| `--simple` | Forces the O(n²) strategy |
+| `--medium` | Forces the O(n√n) strategy |
+| `--complex` | Forces the O(n log n) strategy |
+| `--adaptive` | Chooses the strategy from the disorder (default) |
+| `--bench` | Prints metrics on **stderr** after sorting |
+
+Only one strategy flag may be given, and `--bench` only once.
+
+### Benchmark mode
+
+`--bench` does not change what is printed on stdout: the operations are still printed there, and the metrics go to **stderr**, so both streams can be separated:
+
+```bash
+ARG="4 67 3 87 23"
+./push_swap --bench $ARG 2> bench.txt | ./checker $ARG
+OK
+cat bench.txt
+[bench] disorder: 40.00%
+[bench] strategy: Adaptive / O(n√n)
+[bench] total_ops: 17
+[bench] sa: 0 sb: 0 ss: 0 pa: 5 pb: 5
+[bench] ra: 4 rb: 2 rr: 0 rra: 0 rrb: 1 rrr: 0
+```
+
+### Checker (bonus)
+
+```bash
+make bonus
+ARG="4 67 3 87 23"
+./push_swap $ARG | ./checker $ARG
+OK
+```
+
+The checker reads one operation per line on stdin until end of input (`Ctrl+D` when typing by hand), applies them, then prints `OK` if stack a is sorted and stack b is empty, `KO` otherwise.
+
+### Error handling
+
+Both programs print `Error` followed by `\n` on **stderr** when:
+
+- an argument is not an integer (`1 a 3`, `+`, `1-2`), or is empty / only spaces (`""`, `"   "`);
+- a value is outside the `int` range;
+- a value appears twice;
+- a flag is unknown, two strategy flags are given, or `--bench` is repeated (push_swap);
+- any flag is given to the checker;
+- the checker reads an operation that does not exist or is badly formatted.
+
+Without arguments, both programs print nothing. An already sorted list produces no operation. The stacks are fixed-size arrays, so the input is limited to **4096 integers**.
 
 ## Algorithms
 
-### 1. Simple – Selection-based sorting
+### Ranking (preprocessing)
 
-The simple algorithm repeatedly searches for the smallest value in Stack A.
-
-Its execution follows these steps:
-
-1. Find the index of the smallest element in Stack A.
-2. Bring it to the top using the shortest rotation direction (`ra` or `rra`).
-3. Push it to Stack B using `pb`.
-4. Repeat while Stack A contains elements to extract.
-5. Move the elements back to Stack A using `pa`.
-
-This approach is straightforward and is intended for small or relatively ordered inputs.
-
-**Time complexity:** O(n²) for the selection work, excluding the cost of stack rotations and shifts in this implementation.
-
-### 2. Medium – Chunk sort
-
-The medium algorithm uses a chunk-based strategy.
-
-First, `index_ranking()` replaces the original values with consecutive ranks from `0` to `n - 1`. The algorithm then calculates a number of chunks close to the square root of the input size.
-
-It works in two phases.
-
-**Phase 1 – Distribution**
-
-1. Calculate the number of chunks using the square root of the input size.
-2. Calculate the size of each chunk.
-3. Scan Stack A for values belonging to the current rank interval.
-4. Push matching values to Stack B using `pb`.
-5. Rotate Stack A using `ra` when the top value does not belong to the current chunk.
-6. Continue until all chunks have been distributed.
-
-**Phase 2 – Reconstruction**
-
-1. Start with the highest rank in Stack B.
-2. Find its position in Stack B.
-3. Bring it to the top using the shortest rotation direction (`rb` or `rrb`).
-4. Push it back to Stack A using `pa`.
-5. Decrease the target rank and repeat.
-
-Retrieving elements in descending rank order and pushing them onto Stack A produces ascending order in Stack A.
-
-### 3. Complex – Radix sort
-
-The complex algorithm implements a decimal Least Significant Digit (LSD) Radix Sort.
-
-Before sorting, the ranking system converts input values into consecutive non-negative integers. This makes it possible to process their decimal digits.
-
-The algorithm works as follows:
-
-1. Calculate the maximum rank.
-2. Start with the units digit (`div = 1`).
-3. For each digit from `0` to `9`, scan the current elements of Stack A.
-4. Push elements whose current digit matches the digit being processed to Stack B using `pb`.
-5. Rotate non-matching elements using `ra`.
-6. After processing the ten digit values, restore Stack B to Stack A using `pa`.
-7. Multiply the divisor by 10 to process the next decimal position.
-8. Repeat until all digit positions have been processed.
-
-The algorithm uses stable digit passes to progressively sort the ranked values.
-
-**Sorting phase complexity:** O(n × d), where `d` is the number of decimal digits in the maximum rank. The ranking preprocessing in this implementation takes O(n²).
-
-## Technical implementation
-
-### Ranking system
-
-The `index_ranking()` function replaces each original integer with its rank: the number of input values smaller than it.
-
-Example:
+The medium and complex strategies first replace each value by its **rank** (number of smaller values), so the stack contains exactly `0 … n-1`:
 
 ```text
 Original:  42  -5  100  12
 Ranked:     2   0    3   1
 ```
 
-This normalization makes the sorting algorithms independent of the magnitude or sign of the original values.
+Ranks make the algorithms independent of the sign and size of the values, and give radix sort small non-negative numbers with only ⌈log₂ n⌉ bits. Ranking costs O(n²) comparisons but **zero operations**.
 
-### Disorder calculation
+### Disorder metric
 
-The `compute_disorder()` function measures how unsorted Stack A is.
-
-It compares every pair of elements and counts the pairs that are in the wrong order.
+Before any move, the program computes the disorder as required by the subject: among all pairs `(i, j)` with `i < j`, the proportion of pairs where `a[i] > a[j]`.
 
 ```text
-Disorder = Incorrect pairs / Total pairs
+disorder = inverted pairs / total pairs
 ```
 
-A disorder of `0.0` means that Stack A is already sorted. A higher value indicates a more disordered input.
+`0` means already sorted, `1` means sorted in reverse. It costs O(n²) comparisons and zero operations.
 
-This metric is used by the adaptive mode to choose a sorting strategy.
+### 1. Simple: selection sort, O(n²)
 
-**Time complexity:** O(n²).
+File: `algos/bubble_sort.c` (the file name is historical; the algorithm is a selection sort).
 
-### Stack operations
+1. Find the position of the minimum in a.
+2. Bring it to the top with the shorter direction (`ra` or `rra`).
+3. Push it to b with `pb`.
+4. Stop as soon as a is sorted, then push everything back with `pa`.
 
-The project implements the eleven operations required by Push_swap.
+**Cost:** each extraction needs at most n/2 rotations plus one `pb`, and there are at most n extractions, then at most n `pa`: at most n·(n/2 + 1) + n operations, so **O(n²)**. Because the loop stops as soon as a is sorted, an almost sorted input costs much less.
 
-| Operation | Description |
-|---|---|
-| `sa` | Swaps the first two elements of Stack A. |
-| `sb` | Swaps the first two elements of Stack B. |
-| `ss` | Performs `sa` and `sb` simultaneously. |
-| `pa` | Pushes the top element of B onto A. |
-| `pb` | Pushes the top element of A onto B. |
-| `ra` | Rotates Stack A upwards. |
-| `rb` | Rotates Stack B upwards. |
-| `rr` | Performs `ra` and `rb` simultaneously. |
-| `rra` | Rotates Stack A downwards. |
-| `rrb` | Rotates Stack B downwards. |
-| `rrr` | Performs `rra` and `rrb` simultaneously. |
+### 2. Medium: chunk sort, O(n√n)
 
-Operations are tracked internally using counters.
+File: `algos/chunk_sort.c`.
 
-## Input validation
+**Phase 1, distribution.** The ranks are split into k = ⌈√n⌉ chunks of about √n values. For each chunk, a is scanned once: values of the current chunk are pushed to b (`pb`), the others are rotated (`ra`).
 
-The program checks input before starting the sorting process.
+**Phase 2, reconstruction.** The maximum rank still in b is brought to the top with the shorter direction (`rb` or `rrb`) and pushed back with `pa`, then the next maximum, and so on. Taking the values from largest to smallest leaves a sorted in ascending order.
 
-The following cases are handled:
+**Cost:** phase 1 makes k passes of at most n operations, so at most n·√n operations. In phase 2, the chunks are stacked in b from highest (top) to lowest (bottom), so the current maximum is always within about one chunk (≈ √n positions) of the top or bottom: at most ≈ √n rotations per value, so n·√n operations. Total: **O(n√n)**.
 
-- Invalid characters.
-- Integer overflow and underflow.
-- Duplicate integers.
-- Empty input.
-- More than 4096 integers.
-- Unknown algorithm flags.
-- Multiple algorithm flags.
+### 3. Complex: binary LSD radix sort, O(n log n)
 
-Invalid input produces an `Error` message on standard error.
+File: `algos/radix_sort.c`.
+
+After ranking, values are `0 … n-1` and fit on b = ⌈log₂ n⌉ bits. For each bit, from the least significant one:
+
+1. Scan the n elements of a: if the current bit is `1`, `ra`; if it is `0`, `pb`.
+2. Push everything back with `pa`.
+
+Each pass is stable, so after the last bit the stack is sorted.
+
+**Cost:** each pass costs at most 2n operations (n `ra`/`pb` plus at most n `pa`), and there are ⌈log₂ n⌉ passes: at most 2n·⌈log₂ n⌉ operations, so **O(n log n)**. For 500 values this gives 9 passes and always 6784 operations.
+
+### 4. Adaptive (default)
+
+File: `checks/flags.c` (`is_known_model`) and `algos/dispatcher.c`.
+
+The adaptive strategy measures the disorder once, before any move, and uses it to choose the internal method:
+
+| Disorder | Internal method | Cost |
+|---|---|---|
+| `< 0.2` | Selection sort | O(n²) |
+| `0.2 ≤ d < 0.5` | Chunk sort | O(n√n) |
+| `≥ 0.5` | Radix sort | O(n log n) |
+
+**Why these thresholds:**
+
+- **Below 0.2**, fewer than one pair in five is inverted: the input is almost sorted. Most minimums are already close to the top, and the selection sort stops as soon as a is sorted, so it needs few operations even though its worst case is O(n²).
+- **Between 0.2 and 0.5**, the input is partly sorted. Chunk sort only has to separate value ranges, and on our tests it is the best of our methods for 100 values (about 850 operations against 1084 for radix).
+- **From 0.5**, the input is as messy as a random list, or worse. Radix sort guarantees O(n log n) whatever the order (6784 operations for 500 values), which is the best bound we have for large inputs.
+
+A random list has a disorder close to 0.5, so it can fall on either side of the last threshold.
+
+**Time and space bounds (push_swap model):**
+
+| Regime | Operations (time) | Extra memory (space) |
+|---|---|---|
+| `d < 0.2` | O(n²) | O(1) besides the two stacks |
+| `0.2 ≤ d < 0.5` | O(n√n) | O(1) besides the two stacks |
+| `d ≥ 0.5` | O(n log n) | O(1) besides the two stacks |
+
+All strategies work only inside the two stacks a and b (O(n) memory, fixed arrays of 4096 integers); ranking reuses stack b as a temporary buffer. The disorder and ranking computations add O(n²) comparisons but no operation.
+
+### Measured results
+
+Averages (and maximum) over 30 random inputs, all checked `OK` with the checker:
+
+| Input | Adaptive | Simple | Medium | Complex |
+|---|---|---|---|---|
+| 100 values | ≈ 940 (max 1084) | ≈ 1460 | ≈ 850 | 1084 |
+| 500 values | ≈ 8240 (max ≈ 8600) | ≈ 32 400 | ≈ 8450 | 6784 |
+
+On random inputs the disorder is usually just below 0.5, so the adaptive strategy most often uses the chunk sort.
+
+## Technical choices
+
+- **Stacks** are two static arrays of 4096 integers in a `t_stacks` structure: no `malloc`, so push_swap cannot leak memory. Index 0 is the top of a stack.
+- **Operations** (`actions/`) update the stacks and, through `put_op`, increment a counter per operation type and print the operation name. The counters are used by `--bench`.
+- **Outputs:** operations go to stdout with our `ft_printf`; `Error` and the bench lines are written to stderr with `write(2, ...)`.
+- **Checker** reads stdin with our `get_next_line`. After an invalid instruction, `get_next_line(-1)` frees its internal buffer before exiting.
 
 ## Project structure
 
 ```text
 Push_swap/
 ├── actions/
-│   ├── pushstacks.c
-│   ├── revrotastacks.c
-│   ├── rotastacks.c
-│   ├── swapstacks.c
-│   └── utils.c
+│   ├── pushstacks.c            pa, pb
+│   ├── revrotastacks.c         rra, rrb, rrr
+│   ├── rotastacks.c            ra, rb, rr
+│   ├── swapstacks.c            sa, sb, ss
+│   └── utils.c                 shifts, ft_strcmp, operation counters
 ├── algos/
-│   ├── bubble_sort.c
-│   ├── chunk_sort.c
-│   ├── dispatcher.c
-│   ├── radix_sort.c
-│   └── rank_replace.c
+│   ├── bubble_sort.c           simple strategy (selection sort)
+│   ├── chunk_sort.c            medium strategy
+│   ├── radix_sort.c            complex strategy
+│   ├── dispatcher.c            runs the selected strategy
+│   └── rank_replace.c          ranking
 ├── checks/
-│   ├── disorder.c
-│   ├── flags.c
-│   └── stacks.c
+│   ├── bench.c                 --bench output
+│   ├── checker_instructions.c  operations read by the checker
+│   ├── disorder.c              disorder metric
+│   ├── flags.c                 flags and adaptive selection
+│   └── stacks.c                argument parsing and validation
 ├── includes/
 │   ├── ft_printf.h
+│   ├── get_next_line.h
 │   └── push_swap.h
 ├── src/
+│   ├── main.c                  push_swap
+│   ├── main_checker.c          checker (bonus)
 │   ├── errors.c
-│   └── main.c
+│   ├── ft_printf.c, ft_put*.c  our ft_printf
+│   └── get_next_line*.c        our get_next_line
 ├── Makefile
 └── README.md
 ```
 
+## Contributions
+
+- **edolemai:** stack operations (`pa`/`pb`, `ra`/`rb`/`rr`, `rra`/`rrb`/`rrr`), simple strategy, chunk sort (medium strategy), checker (bonus), `ft_printf` integration, README.
+- **mbou-ani:** argument parsing and error handling, disorder metric, flag handling and adaptive selection, radix sort (complex strategy), operation counters and benchmark mode.
+
+Both of us reviewed and tested every strategy and can explain all parts of the code.
+
 ## Resources
 
-- [42 Push_swap subject](https://cdn.intra.42.fr/pdf/pdf/960/push_swap.en.pdf)
-- [Radix Sort – Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
+- 42 Push_swap subject (version 1.2)
+- [Selection sort – Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)
+- [Radix sort – Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
+- [Bucket sort – Wikipedia](https://en.wikipedia.org/wiki/Bucket_sort) (idea behind chunk sort)
+- [Inversion (discrete mathematics) – Wikipedia](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)) (disorder metric)
 - [Big O notation – Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
-- [C documentation – cppreference](https://en.cppreference.com/w/c)
+- [Standard streams – Wikipedia](https://en.wikipedia.org/wiki/Standard_streams) (stdout / stderr)
+- [C reference – cppreference](https://en.cppreference.com/w/c)
 
 ### AI usage
 
-AI tools were used as an assistance resource during development.
+We used AI tools as an assistant, and we checked, tested and understood every change before keeping it.
 
-They were used for:
+- **Learning:** explanations of sorting algorithms and of complexity measured in operations.
+- **Debugging:** finding implementation issues in the sorting functions.
+- **Documentation:** help writing this README.
 
-- Understanding sorting algorithms and their time complexity.
-- Debugging and identifying potential implementation issues.
-- Understanding algorithm optimization.
-
-The project author remains responsible for the implementation, code modifications, design decisions and final tests.
-
----
-
-**Author:** edolemai, mbou-ani
-**School:** 42 Lyon
-**Project:** Push_swap
+The design of the algorithms and the final decisions are ours.

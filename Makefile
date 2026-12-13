@@ -1,4 +1,3 @@
-
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD
 HEADER = -I .
@@ -6,16 +5,20 @@ HEADER = -I .
 NAME = push_swap
 BONUS_NAME = checker
 
+PRINTF_SOURCES = src/ft_printf.c src/ft_putchar.c src/ft_putstr.c \
+		src/ft_putnbr.c src/ft_putnbr_unsigned.c src/ft_putnbr_base.c
+
 COMMON_SOURCES = src/errors.c \
 		actions/pushstacks.c actions/revrotastacks.c actions/rotastacks.c \
 		actions/swapstacks.c actions/utils.c \
 		checks/stacks.c checks/flags.c checks/disorder.c \
-		checks/bench.c
+		checks/bench.c \
+		$(PRINTF_SOURCES)
 
 PUSH_SWAP_SOURCES = src/main.c \
 		algos/bubble_sort.c algos/chunk_sort.c \
 		algos/radix_sort.c algos/dispatcher.c \
-		algos/rank_replace.c \
+		algos/rank_replace.c
 
 BONUS_SOURCES = src/main_checker.c \
 		src/get_next_line.c \
@@ -38,10 +41,10 @@ bonus: $(BONUS_NAME)
 	$(CC) $(CFLAGS) $(HEADER) -c $< -o $@
 
 $(NAME): $(OBJECTS)
-	$(CC) $(CFLAGS) $(OBJECTS) libftprintf.a -o $@
+	$(CC) $(CFLAGS) $(OBJECTS) -o $@
 
 $(BONUS_NAME): $(BONUS_OBJECTS)
-	$(CC) $(CFLAGS) $(BONUS_OBJECTS) libftprintf.a -o $@
+	$(CC) $(CFLAGS) $(BONUS_OBJECTS) -o $@
 
 clean:
 	rm -f $(OBJECTS) $(BONUS_OBJECTS) $(DEPS)

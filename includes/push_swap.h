@@ -46,7 +46,6 @@ typedef struct s_stacks
 	int	size_a;
 	int	size_b;
 	int	ops[OP_TOTAL];
-	int	quiet;
 }	t_stacks;
 
 void	bubble_sort(t_stacks *s, int bench);
@@ -62,8 +61,7 @@ char	*is_known_model(char *model, float disorder);
 void	errors(void);
 void	shift_left(int *stack, int size);
 void	shift_right(int *stack, int size);
-char	*dispatcher(t_stacks *s, char *model);
-void	show_disorder(float disorder);
+char	*dispatcher(t_stacks *s, char *model, float disorder);
 void	sa(t_stacks *s, int print);
 void	sb(t_stacks *s, int print);
 void	ss(t_stacks *s, int print);
