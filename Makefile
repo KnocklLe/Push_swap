@@ -12,7 +12,7 @@ COMMON_SOURCES = src/errors.c \
 		actions/pushstacks.c actions/revrotastacks.c actions/rotastacks.c \
 		actions/swapstacks.c actions/utils.c \
 		checks/stacks.c checks/flags.c checks/disorder.c \
-		checks/bench.c \
+		checks/bench.c algos/sort_three_five.c \
 		$(PRINTF_SOURCES)
 
 PUSH_SWAP_SOURCES = src/main.c \

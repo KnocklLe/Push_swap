@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 12:30:29 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/11 14:45:56 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/14 10:21:52 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,9 @@
 # define ADAPTIVE "--adaptive"
 # define BENCH "--bench"
 
-# define CAPACITY 4096
+# ifndef CAPACIY
+#  define CAPACITY 4096
+# endif
 
 typedef enum operation
 {
@@ -37,7 +39,7 @@ typedef enum operation
 	OP_RRB,
 	OP_RRR,
 	OP_TOTAL
-}	t_op;
+}		t_op;
 
 typedef struct s_stacks
 {
@@ -46,7 +48,7 @@ typedef struct s_stacks
 	int	size_a;
 	int	size_b;
 	int	ops[OP_TOTAL];
-}	t_stacks;
+}		t_stacks;
 
 void	bubble_sort(t_stacks *s, int bench);
 void	chunk_sort(t_stacks *s, int bench);
@@ -78,5 +80,7 @@ int		calc_op(t_stacks *s);
 int		execute_instruction(t_stacks *s, char *instruction);
 void	print_bench(t_stacks *s, char *flag, char *complexity, float disorder);
 char	*strategy_name(char *flag);
+void	sort_three(t_stacks *s, int bench);
+void	sort_five(t_stacks *s, int bench);
 
 #endif
