@@ -219,23 +219,24 @@ Push_swap/
 │   ├── chunk_sort.c            medium strategy
 │   ├── radix_sort.c            complex strategy
 │   ├── dispatcher.c            runs the selected strategy
-│   └── rank_replace.c          ranking
+│   ├── rank_replace.c          ranking
+│   └── sort_three_five.c       small sorts (5 values or fewer)
 ├── checks/
 │   ├── bench.c                 --bench output
-│   ├── checker_instructions.c  operations read by the checker
+│   ├── checker_instructions_bonus.c  operations read by the checker (bonus)
 │   ├── disorder.c              disorder metric
 │   ├── flags.c                 flags and adaptive selection
 │   └── stacks.c                argument parsing and validation
 ├── includes/
 │   ├── ft_printf.h
-│   ├── get_next_line.h
+│   ├── get_next_line_bonus.h
 │   └── push_swap.h
 ├── src/
 │   ├── main.c                  push_swap
-│   ├── main_checker.c          checker (bonus)
+│   ├── main_checker_bonus.c    checker (bonus)
 │   ├── errors.c
 │   ├── ft_printf.c, ft_put*.c  our ft_printf
-│   └── get_next_line*.c        our get_next_line
+│   └── get_next_line*_bonus.c  our get_next_line (bonus)
 ├── Makefile
 └── README.md
 ```
