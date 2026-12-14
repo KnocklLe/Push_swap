@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/14 10:21:52 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/14 11:31:12 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 # define ADAPTIVE "--adaptive"
 # define BENCH "--bench"
 
-# ifndef CAPACIY
+# ifndef CAPACITY
 #  define CAPACITY 4096
 # endif
 

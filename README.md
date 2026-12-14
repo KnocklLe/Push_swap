@@ -17,6 +17,11 @@ The `push_swap` binary embeds **four strategies**:
 | Complex | Binary LSD radix sort | O(n log n) |
 | Adaptive (default) | Chooses one of the above from the measured disorder | depends on the regime |
 
+**Large inputs in the low-disorder regime:** above 100 values and from 0.05
+disorder, selection sort can exceed the benchmark limits (over 18,000 operations
+for 500 values at 0.19). The adaptive strategy then uses the radix sort, whose
+O(n log n) cost stays within the O(n²) bound required for this regime.
+
 A bonus program, `checker`, reads a list of operations and tells whether they really sort the stack.
 
 ## Instructions
@@ -65,9 +70,9 @@ OK
 cat bench.txt
 [bench] disorder: 40.00%
 [bench] strategy: Adaptive / O(n√n)
-[bench] total_ops: 17
-[bench] sa: 0 sb: 0 ss: 0 pa: 5 pb: 5
-[bench] ra: 4 rb: 2 rr: 0 rra: 0 rrb: 1 rrr: 0
+[bench] total_ops: 9
+[bench] sa: 0 sb: 0 ss: 0 pa: 2 pb: 2
+[bench] ra: 4 rb: 0 rr: 0 rra: 1 rrb: 0 rrr: 0
 ```
 
 ### Checker (bonus)

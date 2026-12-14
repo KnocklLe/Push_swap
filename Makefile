@@ -20,10 +20,10 @@ PUSH_SWAP_SOURCES = src/main.c \
 		algos/radix_sort.c algos/dispatcher.c \
 		algos/rank_replace.c
 
-BONUS_SOURCES = src/main_checker.c \
-		src/get_next_line.c \
-		src/get_next_line_utils.c \
-		checks/checker_instructions.c
+BONUS_SOURCES = src/main_checker_bonus.c \
+		src/get_next_line_bonus.c \
+		src/get_next_line_utils_bonus.c \
+		checks/checker_instructions_bonus.c
 
 SOURCES = $(COMMON_SOURCES) $(PUSH_SWAP_SOURCES)
 BONUS_SRCS = $(COMMON_SOURCES) $(BONUS_SOURCES)
@@ -37,7 +37,7 @@ all: $(NAME)
 
 bonus: $(BONUS_NAME)
 
-%.o: %.c Makefile includes/push_swap.h includes/ft_printf.h includes/get_next_line.h
+%.o: %.c Makefile includes/push_swap.h includes/ft_printf.h includes/get_next_line_bonus.h
 	$(CC) $(CFLAGS) $(HEADER) -c $< -o $@
 
 $(NAME): $(OBJECTS)

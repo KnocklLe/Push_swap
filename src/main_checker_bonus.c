@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main_checker.c                                     :+:      :+:    :+:   */
+/*   main_checker_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:51:58 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/11 11:35:17 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:40:16 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/ft_printf.h"
-#include "../includes/get_next_line.h"
+#include "../includes/get_next_line_bonus.h"
 #include "../includes/push_swap.h"
 
 static int	has_flag(int argc, char **argv)
